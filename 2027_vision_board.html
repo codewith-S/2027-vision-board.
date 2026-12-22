@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>2027 — The Year I Built My Future</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1a17;--gold:#c9a96e;--muted:#a7a39a;--white:#f5f1e9;--line:rgba(201,169,110,.23)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#332719 0%,#12100e 32%,var(--bg) 70%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:11px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.topnote{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.hero{text-align:center;padding:64px 12px 42px}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,8vw,82px);letter-spacing:-.045em;line-height:.98;margin:18px 0 14px}
+h1 span{color:var(--gold);font-style:italic}
+.sub{color:#c4beb2;font-size:14px;letter-spacing:.04em}
+.mantra{display:inline-block;margin-top:25px;padding:12px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:Georgia,serif;font-style:italic;color:#e6d4b2;letter-spacing:.04em}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px;flex-wrap:wrap}
+.toolbar p{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:2px;padding:10px 13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+button:hover{background:rgba(201,169,110,.12);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{position:relative;overflow:hidden;min-height:260px;border:1px solid var(--line);background:linear-gradient(145deg,#201c17,#101010 75%);cursor:grab;transition:transform .2s,border-color .2s;grid-column:span 4}
+.card:active{cursor:grabbing}.card.dragging{opacity:.45;transform:scale(.98)}.card.over{border-color:var(--gold)}
+.card.wide{grid-column:span 8;min-height:300px}.card.tall{min-height:300px}
+.visual{height:128px;position:relative;overflow:hidden;background:#28231c}
+.wide .visual{height:160px}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111 0%,transparent 70%),linear-gradient(90deg,rgba(8,8,8,.5),transparent)}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.68) brightness(.75)}
+.visual .symbol{position:absolute;z-index:1;right:18px;top:14px;font-family:Georgia,serif;font-size:42px;color:rgba(245,241,233,.7)}
+.content{padding:17px 18px 18px}
+.num{font-size:10px;color:var(--gold);letter-spacing:.2em}
+h2{font-family:Georgia,serif;font-size:24px;font-weight:400;margin:8px 0}
+.desc{font-size:12px;line-height:1.65;color:#b9b3a8;max-width:420px;margin:0 0 14px}
+.affirm{font-family:Georgia,serif;font-size:13px;font-style:italic;color:#dfc99f}
+.checkrow{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.checkrow input{accent-color:var(--gold);width:14px;height:14px}
+.progress{margin-top:26px;border:1px solid var(--line);padding:18px 20px;background:rgba(20,20,20,.8);display:flex;align-items:center;gap:18px}
+.progressmain{flex:1}.progresshead{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d8d0c1}
+.track{height:3px;background:#302a22;margin-top:12px}.fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+.count{font-family:Georgia,serif;font-size:28px;color:var(--gold);min-width:52px;text-align:right}
+.footer{text-align:center;padding:48px 10px 10px;color:#817a6e;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.footer strong{display:block;font-family:Georgia,serif;font-size:24px;letter-spacing:.02em;text-transform:none;color:#d9c39a;font-weight:400;margin:12px 0}
+@media(max-width:760px){.wrap{padding:22px 14px 40px}.hero{padding:48px 6px 34px}.card,.card.wide{grid-column:span 12;min-height:0}.visual,.wide .visual{height:150px}.progress{padding:14px;gap:10px}.topnote{display:none}}
+@media(min-width:761px){.card:nth-child(1){grid-column:span 7}.card:nth-child(2){grid-column:span 5}.card:nth-child(3){grid-column:span 4}.card:nth-child(4){grid-column:span 4}.card:nth-child(5){grid-column:span 4}}
+@media print{body{background:#090909!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar button{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">Personal vision • 2027</div><div class="topnote">Focus · Discipline · Growth</div></header>
+  <section class="hero">
+    <div class="eyebrow">A year of becoming</div>
+    <h1>THE YEAR I BUILT<br><span>MY FUTURE.</span></h1>
+    <div class="sub">SHRISHAILYA JANGAM &nbsp;·&nbsp; 2027</div>
+    <div class="mantra">“Small steps. Relentless consistency. A life by design.”</div>
+  </section>
+  <div class="toolbar">
+    <p>Drag the cards to rearrange your priorities. Mark each goal as you make progress.</p>
+    <div class="actions"><button id="reset">Reset progress</button><button id="print">Save / Print board</button></div>
+  </div>
+  <main class="grid" id="board">
+    <article class="card wide" draggable="true">
+      <div class="visual"><img alt="A cinematic software engineering workspace" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"><span class="symbol">01</span></div>
+      <div class="content"><div class="num">01 / CAREER</div><h2>Become the Engineer.</h2><p class="desc">Land my first role in AI/ML, Cloud or DevOps. Build production-minded skills, contribute to real projects and grow with a strong engineering team.</p><div class="affirm">I create value through what I build.</div><label class="checkrow"><input type="checkbox"> Milestone in motion</label></div>
+    </article>
+    <article class="card" draggable="true">
+      <div class="visual"><img alt="Elegant city skyline at night" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80"><span class="symbol">02</span></div>
+      <div class="content"><div class="num">02 / FINANCES</div><h2>Own My Independence.</h2><p class="desc">Earn consistently, save intentionally and make confident decisions with money.</p><div class="affirm">Freedom is built, one decision at a time.</div><label class="checkrow"><input type="checkbox"> Milestone in motion</label></div>
+    </article>
+    <article class="card" draggable="true">
+      <div class="visual"><img alt="Minimal creative desk and laptop" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"><span class="symbol">03</span></div>
+      <div class="content"><div class="num">03 / BUILD</div><h2>Make Things That Matter.</h2><p class="desc">Ship meaningful projects, deepen technical expertise and explore entrepreneurship.</p><div class="affirm">Learn deeply. Build boldly. Ship often.</div><label class="checkrow"><input type="checkbox"> Milestone in motion</label></div>
+    </article>
+    <article class="card" draggable="true">
+      <div class="visual"><img alt="Runner on a scenic mountain trail" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"><span class="symbol">04</span></div>
+      <div class="content"><div class="num">04 / WELLBEING</div><h2>Strong Body. Clear Mind.</h2><p class="desc">Move regularly, eat well, sleep better and build habits that support long-term energy.</p><div class="affirm">Discipline is self-respect in action.</div><label class="checkrow"><input type="checkbox"> Milestone in motion</label></div>
+    </article>
+    <article class="card" draggable="true">
+      <div class="visual"><img alt="Scenic mountain road trip" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"><span class="symbol">05</span></div>
+      <div class="content"><div class="num">05 / EXPERIENCES</div><h2>See More of the World.</h2><p class="desc">Travel to new places, say yes to meaningful experiences and make memories along the way.</p><div class="affirm">Make room for a life beyond the screen.</div><label class="checkrow"><input type="checkbox"> Milestone in motion</label></div>
+    </article>
+  </main>
+  <section class="progress">
+    <div class="progressmain"><div class="progresshead"><span>My 2027 momentum</span><span id="pct">0% complete</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+    <div class="count" id="count">0/5</div>
+  </section>
+  <footer class="footer">Keep showing up.<strong>The future is built daily.</strong>2027 · Shrishailya Jangam</footer>
+</div>
+<script>
+const board=document.getElementById('board');
+const checks=[...document.querySelectorAll('.card input[type="checkbox"]')];
+function update(){const n=checks.filter(c=>c.checked).length;document.getElementById('count').textContent=n+'/5';document.getElementById('pct').textContent=Math.round(n/5*100)+'% complete';document.getElementById('fill').style.width=(n/5*100)+'%';}
+checks.forEach(c=>c.addEventListener('change',update));
+document.getElementById('reset').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);update();});
+document.getElementById('print').addEventListener('click',()=>window.print());
+let dragged=null;
+board.querySelectorAll('.card').forEach(card=>{
+ card.addEventListener('dragstart',()=>{dragged=card;card.classList.add('dragging');});
+ card.addEventListener('dragend',()=>{card.classList.remove('dragging');board.querySelectorAll('.card').forEach(c=>c.classList.remove('over'));});
+ card.addEventListener('dragover',e=>{e.preventDefault();if(card!==dragged)card.classList.add('over');});
+ card.addEventListener('dragleave',()=>card.classList.remove('over'));
+ card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('over');if(dragged&&dragged!==card){const r=card.getBoundingClientRect();const after=e.clientY>r.top+r.height/2;board.insertBefore(dragged,after?card.nextSibling:card);}});
+});
+</script>
+</body>
+</html>
